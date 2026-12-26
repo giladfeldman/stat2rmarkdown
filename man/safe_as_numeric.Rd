@@ -7,17 +7,21 @@
 safe_as_numeric(x)
 }
 \arguments{
-\item{x}{A vector (factor, character, haven-labelled, or numeric).}
+\item{x}{A vector (factor, character, logical, haven-labelled, or numeric).}
 }
 \value{
 A numeric vector.
 }
 \description{
-Converts factors, character vectors, and haven-labelled vectors
-to numeric. For factors, converts through \code{as.character()} first to
-preserve level labels. For character vectors, uses \code{suppressWarnings()} to
-handle non-numeric strings gracefully (they become \code{NA}). Vectors that are
-already numeric are returned as-is.
+Converts factors, character vectors, logical vectors and
+haven-labelled vectors to numeric. For factors, converts through
+\code{as.character()} first to preserve level labels. Values an SPSS file
+declares as missing (\code{na_values} and \code{na_range} of a
+\code{haven_labelled_spss} vector) become \code{NA}, as they are in SPSS; they are
+not kept as numbers. When text cannot be read as a number it becomes \code{NA}
+and one warning says how many values were lost, for factors and character
+vectors alike. Vectors that are already numeric are returned as-is. Other
+types (dates, lists) are an error.
 }
 \details{
 Safely convert a vector to numeric

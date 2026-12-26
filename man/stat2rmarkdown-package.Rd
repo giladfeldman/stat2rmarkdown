@@ -6,7 +6,7 @@
 \alias{stat2rmarkdown-package}
 \title{stat2rmarkdown: Shared Core Utilities for Statistical Software to R Markdown Converters}
 \description{
-Common utilities for converting statistical software output files to reproducible R Markdown reports. Provides R Markdown document assembly, variable quoting, output directory management, and logging utilities shared across the stata2rmarkdown, spss2rmarkdown, jasp2rmarkdown, and jamovi2rmarkdown packages.
+Reference utilities for converting statistical software output files to reproducible R Markdown reports: R Markdown document assembly, one escaping function per output language (R strings, R names, Markdown, YAML, HTML), and a conversion ledger that reports every directive that was not converted. The stata2rmarkdown, spss2rmarkdown, jasp2rmarkdown and jamovi2rmarkdown packages carry their own copies of these helpers and do not import this package.
 }
 \seealso{
 Useful links:
@@ -17,11 +17,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Gilad Feldman \email{giladfel@gmail.com} (\href{https://orcid.org/0000-0003-2990-8997}{ORCID})
+\strong{Maintainer}: Gilad Feldman \email{giladfel@gmail.com} (\href{https://orcid.org/0000-0003-2812-6599}{ORCID})
 
 Authors:
 \itemize{
-  \item Gilad Feldman \email{giladfel@gmail.com} (\href{https://orcid.org/0000-0003-2990-8997}{ORCID})
+  \item Gilad Feldman \email{giladfel@gmail.com} (\href{https://orcid.org/0000-0003-2812-6599}{ORCID})
 }
 
 }

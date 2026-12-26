@@ -7,20 +7,26 @@
 generate_setup_chunk(
   packages = c("haven", "dplyr", "tidyr", "ggplot2", "stringr"),
   options = list(),
-  extra_code = NULL
+  extra_code = NULL,
+  track_failures = TRUE
 )
 }
 \arguments{
 \item{packages}{Character vector of package names to load via
 \code{library()}. Defaults to a minimal set: \code{haven}, \code{dplyr}, \code{tidyr},
-\code{ggplot2}, \code{stringr}.}
+\code{ggplot2}, \code{stringr}. Each must be a valid package name.}
 
-\item{options}{Named list of knitr chunk options to override the defaults.
-Supported options: \code{echo}, \code{message}, \code{warning}, \code{error}, \code{fig.width},
-\code{fig.height}. Any option not provided uses the default value.}
+\item{options}{Named list of knitr chunk options to override the defaults
+(\code{echo}, \code{message}, \code{warning}, \code{error}, \code{fig.width}, \code{fig.height}) or add
+others. Each value must be a single logical (\code{NA} allowed, as in
+\code{comment = NA}), number or string; strings are written as quoted R strings.
+\code{cache} cannot be switched on together with \code{track_failures}.}
 
 \item{extra_code}{Character string. Additional R code to append after the
 library calls inside the setup chunk. Defaults to \code{NULL} (no extra code).}
+
+\item{track_failures}{Logical. Install the knit-time failure counter.
+Defaults to \code{TRUE}.}
 }
 \value{
 Character string containing the complete setup chunk.
@@ -29,6 +35,14 @@ Character string containing the complete setup chunk.
 Creates the initial setup code chunk for an R Markdown document.
 This chunk sets \code{knitr} options (echo, message, warning suppression, figure
 dimensions) and loads the specified packages.
+
+The defaults keep knitting past a failed chunk (\code{error = TRUE}) and hide
+warnings and messages (\code{warning = FALSE}, \code{message = FALSE}), so that one
+failed analysis does not cost the reader the rest of the report. Because
+that alone would let a report full of failed analyses look finished, the
+chunk also installs the failure counter from \code{\link[=generate_status_chunks]{generate_status_chunks()}}
+(\code{track_failures = TRUE}); end the document with that function's \code{closing}
+chunk and read the count with \code{\link[=read_status_marker]{read_status_marker()}}.
 }
 \details{
 Generate an R Markdown setup code chunk

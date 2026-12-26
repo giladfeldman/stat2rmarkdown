@@ -4,18 +4,23 @@
 \alias{render_jmv_tables}
 \title{Render jmv tables as HTML}
 \usage{
-render_jmv_tables(x, heading_level = 4, .depth = 0L)
+render_jmv_tables(x, heading_level = NULL, report_other = TRUE, .depth = 0L)
 }
 \arguments{
 \item{x}{A jmv results object (or any element/group within one).}
 
-\item{heading_level}{Integer markdown heading level for each table's title.
-Defaults to 4 (matches \code{toc_depth: 4}).}
+\item{heading_level}{\code{NULL} (default) to show each table's title as a
+caption, or an integer 1 to 6 to write it as a Markdown heading of that
+level, so the table appears in the table of contents.}
+
+\item{report_other}{Logical. Leave a note for each visible element that is
+not a table. Defaults to \code{TRUE}.}
 
 \item{.depth}{Internal recursion-depth guard. Do not set.}
 }
 \value{
-Invisibly \code{NULL}; called for its side effect of \code{cat()}-ing HTML.
+Invisibly, a list with \code{tables} (shown), \code{not_shown} (tables that
+could not be shown) and \code{other} (elements that are not tables).
 }
 \description{
 Recursively walks a jmv results object (from \code{jmv::ttestIS},
@@ -27,6 +32,18 @@ locale is not UTF-8, and which is far less readable than a styled table.
 
 Intended to be called from an analysis chunk with the \code{results='asis'}
 chunk option so the kable HTML is passed through verbatim.
+
+A table that exists but cannot be shown (its text cannot be produced, it
+is empty, or it sits deeper than the recursion limit) leaves a visible
+"Result not shown" note in the report and raises a warning; it is never
+dropped silently. Elements that are not tables (plots, text blocks) are not
+rendered by this function: each visible one leaves the same note, unless
+the caller renders them itself and says so with \code{report_other = FALSE}.
+Every note is also counted by the closing chunk of
+\code{\link[=generate_status_chunks]{generate_status_chunks()}}, so the report cannot read as complete.
+
+The tables are HTML. Called while a document is rendered to another format
+(Word, PDF), the function stops with an error.
 }
 \details{
 Render every statistical table inside a jmv result object as HTML

@@ -11,10 +11,11 @@ generate_session_footer(
 }
 \arguments{
 \item{tool_name}{Character string. Name of the converter tool to credit in
-the footer. Defaults to \code{"stat2rmarkdown"}.}
+the footer. Defaults to \code{"stat2rmarkdown"}. Escaped for Markdown.}
 
 \item{repo_url}{Character string. URL for the tool repository. Defaults to
-\code{"https://github.com/giladfeldman/stat2rmarkdown"}.}
+\code{"https://github.com/giladfeldman/stat2rmarkdown"}. Must be a plain
+\verb{http://} or \verb{https://} address without spaces, brackets or quotes.}
 }
 \value{
 Character string containing the session info section as R Markdown.

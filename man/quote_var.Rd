@@ -13,10 +13,12 @@ quote_var(var)
 Character string. The variable name, backtick-quoted if necessary.
 }
 \description{
-Wraps variable names in backticks if they contain special
-characters (anything other than letters, digits, underscores, or dots)
-or if they start with a digit. Variable names that are already safe R
-identifiers are returned unchanged.
+Returns R code for one variable name: unchanged when it is an
+ordinary R name, otherwise wrapped in backticks with any backtick,
+backslash or line break inside it escaped. Reserved words (\code{if}, \code{TRUE})
+and names starting with a digit or underscore are quoted. The result always
+parses to exactly that one name. This is the single-name form of
+\code{\link[=esc_r_name]{esc_r_name()}}; the empty string and \code{NA} are refused with an error.
 }
 \details{
 Quote variable names for safe use in generated R code

@@ -19,9 +19,12 @@ Defaults to \code{FALSE} for cross-package compatibility.}
 }
 \description{
 Checks that all specified variable names exist as columns in
-the supplied data frame. The comparison is case-insensitive to accommodate
-different conventions across statistical packages (e.g., Stata is
-case-preserving but case-insensitive, SPSS uppercases names).
+the supplied data frame. By default the comparison ignores case, because
+SPSS treats variable names as case-insensitive (Stata and R do not: \code{age}
+and \code{Age} are different variables there). R code must still use the
+column's real spelling, so a match found only by ignoring case raises a
+warning that names the real column, and a name that matches two columns
+differing only by case is an error.
 }
 \details{
 Validate that variables exist in a data frame

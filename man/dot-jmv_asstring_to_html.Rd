@@ -4,9 +4,15 @@
 \alias{.jmv_asstring_to_html}
 \title{Parse a jmv Table$asString() ASCII layout into a clean HTML table string.}
 \usage{
-.jmv_asstring_to_html(s)
+.jmv_asstring_to_html(s, heading_level = NULL)
 }
 \description{
-Parse a jmv Table$asString() ASCII layout into a clean HTML table string.
+jmv prints each column at a fixed position, columns separated by a gutter of
+spaces, with rule lines above the header, below it and below the last row,
+and notes after the last rule. Cells are assigned to columns by position, so
+an empty cell stays empty instead of pulling later values to the left.
+Returns NULL (the caller then shows jmv's own text) when the layout is not
+understood: a header of more than one line, or a line whose cells do not sit
+in the columns found.
 }
 \keyword{internal}

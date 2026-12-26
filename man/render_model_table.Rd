@@ -7,10 +7,10 @@
 render_model_table(model)
 }
 \arguments{
-\item{model}{A fitted model object.}
+\item{model}{A fitted model object. \code{NULL} is an error.}
 }
 \value{
-Invisibly \code{NULL}; called for its \code{cat()} side effect.
+Invisibly, the form used: \code{"modelsummary"}, \code{"broom"} or \code{"text"}.
 }
 \description{
 Emits a fitted model (\code{lm}, \code{glm}, \code{fixest}, \code{lmer}, ...) as a
@@ -19,6 +19,13 @@ installed; falls back to
 \code{broom::tidy()} + \code{\link[knitr:kable]{knitr::kable()}}; and finally to a plain \code{print(summary())}
 (ASCII -- no mojibake) for model classes neither library supports. Intended
 for use in a \code{results='asis'} chunk.
+
+The three forms do not show the same statistics, so each step down raises a
+warning naming the form used and why (also counted by the closing chunk of
+\code{\link[=generate_status_chunks]{generate_status_chunks()}}), and the plain-text form is written as a
+verbatim block (\code{\link[=esc_verbatim]{esc_verbatim()}}). Term names in the coefficient table are
+escaped. HTML reports only: called while a document is rendered to another
+format, the function stops with an error.
 }
 \details{
 Render a fitted model as an HTML coefficient table

@@ -20,7 +20,9 @@ Character string. The path to the newly created directory.
 Creates a subdirectory under \code{output_root} with a timestamped
 name of the form \code{YYYY-MM-DD-HH-MM-SS-base_name}. Special characters in
 \code{base_name} are replaced with underscores. The directory is created
-recursively if needed.
+recursively if needed. If a directory of that name already exists (a second
+run in the same second) a numeric suffix is added, so two runs never share
+a directory. An error is raised when the directory cannot be created.
 }
 \details{
 Create a timestamped output directory
